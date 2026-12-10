@@ -29,13 +29,13 @@ const links = [
       <h2 class="section-title mb-4 text-3xl font-bold text-ink">
         {text.title}
       </h2>
-      <p class="mx-auto max-w-xl text-base !mb-0">
+      <p class="mx-auto max-w-xl text-base mb-0!">
         {text.lead}
       </p>
     </div>
     <div class="md:col-start-1 md:row-start-1">
-      <p class="!mb-1 text-xl font-bold text-ink">{siteConfig.name}</p>
-      <p class="!mb-0 max-w-xs">{t("site.description")}</p>
+      <p class="mb-1! text-xl font-bold text-ink">{siteConfig.name}</p>
+      <p class="mb-0! max-w-xs">{t("site.description")}</p>
     </div>
     <div
       class="flex flex-col items-end gap-3 justify-self-end md:col-start-3 md:row-start-1"
@@ -57,7 +57,7 @@ const links = [
           ))
         }
       </ul>
-      <p class="!mb-0 text-xs">&copy; {currentYear} {siteConfig.name}</p>
+      <p class="mb-0! text-xs">&copy; {currentYear} {siteConfig.name}</p>
     </div>
   </div>
 </footer>

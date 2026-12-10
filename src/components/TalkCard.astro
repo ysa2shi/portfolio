@@ -23,7 +23,7 @@ const cardClass =
     </a>
   ) : (
     <a href={url} target="_blank" rel="noopener noreferrer" class={cardClass}>
-      <div class="flex flex-grow flex-col p-6">
+      <div class="flex grow flex-col p-6">
         <h3 class="mb-2 text-xl font-semibold text-ink">{title}</h3>
         {event && <p class="mb-2 text-sm text-accent">{event}</p>}
         {description && <p class="mb-4 line-clamp-3 text-sub">{description}</p>}

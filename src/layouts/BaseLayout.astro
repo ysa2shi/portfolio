@@ -43,7 +43,7 @@ const fullTitle = `${pageTitle} | ${siteConfig.name}`;
   </head>
   <body class="bg-canvas text-ink min-h-screen flex flex-col">
     <Header />
-    <main class="flex-grow">
+    <main class="grow">
       <slot />
     </main>
     <Footer />
@@ -51,61 +51,68 @@ const fullTitle = `${pageTitle} | ${siteConfig.name}`;
 </html>
 
 <style is:global>
-  html {
-    font-family: system-ui, sans-serif;
-    background-color: rgb(var(--c-canvas));
-  }
-
-  body {
-    margin: 0;
-    padding: 0;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  main {
-    animation: fadeIn 0.5s ease-in-out;
-  }
-
-  @keyframes fadeIn {
-    0% {
-      opacity: 0;
+  /* ユーティリティクラスで上書きできるように base レイヤーに置く */
+  @layer base {
+    html {
+      font-family: system-ui, sans-serif;
+      background-color: rgb(var(--c-canvas));
     }
-    100% {
-      opacity: 1;
+
+    body {
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      0% {
+        opacity: 0;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      line-height: 1.2;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    .container {
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 1rem;
     }
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    line-height: 1.2;
-    font-weight: 600;
-  }
-
-  h1 {
-    font-size: 2.5rem;
-  }
-
-  h2 {
-    font-size: 2rem;
-  }
-
-  h3 {
-    font-size: 1.5rem;
-  }
-
-  p {
-    margin-bottom: 1rem;
-  }
-
+  /* Tailwind 標準の container の max-width(画面幅ごとに変わる)より優先させるため、レイヤーの外に置く */
   .container {
-    width: 100%;
     max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 1rem;
   }
 </style>
