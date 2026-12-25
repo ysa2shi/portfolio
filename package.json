@@ -19,29 +19,29 @@
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",
-    "@astrojs/rss": "^4.0.19",
+    "@astrojs/rss": "^4.0.20",
     "@iconify-json/mdi": "^1.2.3",
-    "@iconify-json/simple-icons": "^1.2.36",
+    "@iconify-json/simple-icons": "^1.2.107",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.7",
-    "astro-icon": "^1.1.5",
-    "remark-link-card-plus": "^0.7.1",
+    "astro": "^7.5.2",
+    "astro-icon": "^1.2.0",
+    "remark-link-card-plus": "^0.9.1",
     "rss-parser": "^3.13.0",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
-    "@eslint/js": "^9.39.1",
-    "@typescript-eslint/parser": "^8.48.1",
-    "eslint": "^9.27.0",
-    "eslint-plugin-astro": "^1.5.0",
+    "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^9.39.5",
+    "@typescript-eslint/parser": "^8.76.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-astro": "^1.7.0",
     "globals": "^16.5.0",
-    "jiti": "^2.6.1",
+    "jiti": "^2.7.0",
     "prettier": "3.5.3",
     "prettier-plugin-astro": "0.14.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.48.1",
-    "wrangler": "^4.151.0"
+    "typescript-eslint": "^8.76.0",
+    "wrangler": "^4.176.0"
   }
 }

@@ -1,4 +1,5 @@
-# 脆弱性の修正だけを PR にする(通常のバージョン更新の PR は作らない)。
+# 脆弱性の修正と、通常のバージョン更新の PR を作る。
+# 間接依存の脆弱性は、親パッケージを上げないと直せないことが多いので、通常の更新も有効にしている。
 # セキュリティ更新そのものの有効・無効は、GitHub のリポジトリ設定
 # (Settings > Advanced Security > Dependabot security updates)で切り替える
 version: 2
@@ -10,12 +11,21 @@ updates:
       day: monday
       time: "09:00"
       timezone: Asia/Tokyo
-    # 0 にすると、バージョン更新の PR は作らず、セキュリティ更新だけになる
-    open-pull-requests-limit: 0
-    # 脆弱性の修正は、まとめて1つの PR にする
+    # 通常の更新で同時に開く PR の上限(セキュリティ更新は数に入らない)
+    open-pull-requests-limit: 5
+    # 公開直後の版は避ける(pnpm-workspace.yaml の minimumReleaseAge と同じ7日)。
+    # セキュリティ更新には適用されない
+    cooldown:
+      default-days: 7
     groups:
+      # 脆弱性の修正は、まとめて1つの PR にする
       security:
         applies-to: security-updates
         patterns: ["*"]
+      # マイナー・パッチ更新も1つにまとめる。メジャー更新はパッケージごとの PR になる
+      minor-and-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
     commit-message:
       prefix: deps
